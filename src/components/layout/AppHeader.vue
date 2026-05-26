@@ -169,18 +169,22 @@ class="text-white text-lg font-bold relative z-10 transition-transform duration-
             v-for="item in navItems"
             :key="item.path"
             :class="[
-              'relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-300 overflow-hidden group',
+              'relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300',
               isActive(item.path)
-                ? scrolled ? 'text-[var(--color-primary)] bg-red-50' : 'text-white bg-white/30 font-bold shadow-[0_2px_8px_rgba(0,0,0,0.3)]'
-                : scrolled ? 'text-gray-600 hover:text-[var(--color-primary)] hover:bg-gray-50' : 'text-white hover:text-white hover:bg-white/25'
+                ? scrolled
+                  ? 'text-[var(--color-primary)] bg-red-50/80 font-semibold'
+                  : 'text-white bg-white/20 font-semibold'
+                : scrolled
+                  ? 'text-gray-600 hover:text-[var(--color-primary)] hover:bg-gray-50'
+                  : 'text-white/85 hover:text-white hover:bg-white/15'
             ]"
             @click="goTo(item.path)"
           >
             <span class="relative z-10">{{ item.label }}</span>
-            <div
+            <span
               v-if="isActive(item.path)"
-              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full transition-all duration-300"
-              :class="scrolled ? 'bg-[var(--color-primary)]' : 'bg-white'"
+              class="absolute bottom-1 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full transition-all duration-300"
+              :class="scrolled ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-gold)]'"
             />
           </button>
         </nav>
@@ -191,30 +195,28 @@ class="text-white text-lg font-bold relative z-10 transition-transform duration-
           <div class="relative hidden md:block">
             <div
               :class="[
-                'flex items-center rounded-full pl-5 pr-2 py-2 transition-all duration-500 border',
+                'flex items-center rounded-full pl-4 pr-1.5 py-1.5 transition-all duration-500 border',
                 scrolled
-                  ? 'bg-gray-100 border-gray-200 text-gray-700'
-                  : 'bg-white/20 border-white/30 text-white shadow-[0_2px_8px_rgba(0,0,0,0.25)]'
+                  ? 'bg-gray-100 border-gray-200 text-gray-700 hover:border-gray-300'
+                  : 'bg-white/15 border-white/25 text-white hover:bg-white/22 hover:border-white/40'
               ]"
             >
+              <span
+                :class="['text-base mr-2 transition-colors flex-shrink-0',
+                  scrolled ? 'text-gray-400' : 'text-white/50']"
+              ><span class="i-mdi-magnify text-lg"></span></span>
               <input
                 v-model="searchQuery"
                 type="text"
                 placeholder="搜索非遗作品..."
                 :class="[
                   'bg-transparent border-none outline-none text-sm w-28 lg:w-40 transition-colors font-medium',
-                  scrolled ? 'text-gray-700 placeholder-gray-400' : 'text-white placeholder-white/60'
+                  scrolled ? 'text-gray-700 placeholder-gray-400' : 'text-white placeholder-white/50'
                 ]"
                 @focus="openDesktopSearch"
                 @blur="closeSearchPanelSoon"
                 @keyup.enter="handleSearch()"
               />
-              <button
-                :class="['w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300',
-                  scrolled ? 'text-gray-400 hover:text-[var(--color-primary)] hover:bg-gray-200' : 'text-white hover:text-white hover:bg-white/20']"
-                @click="handleSearch()">
-                <span class="i-mdi-magnify text-xl"></span>
-              </button>
             </div>
             <transition name="page">
               <div

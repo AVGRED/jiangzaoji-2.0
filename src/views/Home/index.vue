@@ -9,13 +9,13 @@ import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 import { useRecommend } from '@/composables/useRecommend'
 import { inheritors, newsList } from '@/mock/data'
-import heroSlide0 from '@/assets/images/ceramic-0.jpg'
-import heroSlide1 from '@/assets/images/embroidery-0.jpg'
-import heroSlide2 from '@/assets/images/ceramic-1.jpg'
-import cardMuseumBg from '@/assets/images/museum-0.jpg'
-import cardCustomBg from '@/assets/images/wood-1.jpg'
-import cardLiveBg from '@/assets/images/hero-live.jpg'
-import cardCharityBg from '@/assets/images/hero-charity.jpg'
+import heroSlide0 from '@/assets/images/ceramic-hero.jpg'
+import heroSlide1 from '@/assets/images/embroidery-hero.jpg'
+import heroSlide2 from '@/assets/images/craft-hero.jpg'
+import cardMuseumBg from '@/assets/images/chinese-art.jpg'
+import cardCustomBg from '@/assets/images/traditional-craft.jpg'
+import cardLiveBg from '@/assets/images/pottery-hands.jpg'
+import cardCharityBg from '@/assets/images/craft-hero.jpg'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/effect-fade'
@@ -36,24 +36,30 @@ const shouldLoadMap = ref(false)
 const slides = [
   {
     image: heroSlide0,
-    overlay: 'from-stone-950/90 via-stone-900/55 to-transparent',
+    overlay: 'from-[#2d0a0a]/55 via-[#3d1414]/25 to-transparent',
+    accent: '#D4AF37',
     title: '让千年技艺', titleHighlight: '触手可及',
     subtitle: '中国首个非遗数字活态传承全链路平台',
-    btn: '探索非遗商城 →',
+    btn: '探索非遗商城',
+    btnIcon: '→',
   },
   {
     image: heroSlide1,
-    overlay: 'from-amber-950/85 via-amber-900/50 to-transparent',
+    overlay: 'from-[#2d1508]/55 via-[#3d1f0f]/25 to-transparent',
+    accent: '#C8A96E',
     title: '每一件作品都有', titleHighlight: '传承人的温度',
     subtitle: '国家级非遗传承人亲制，可溯源的匠心之作',
-    btn: '了解传承人 →',
+    btn: '了解传承人',
+    btnIcon: '→',
   },
   {
     image: heroSlide2,
-    overlay: 'from-red-950/90 via-red-950/55 to-transparent',
+    overlay: 'from-[#1a0a10]/55 via-[#2d1018]/25 to-transparent',
+    accent: '#C8102E',
     title: '定制你的专属', titleHighlight: '非遗艺术品',
     subtitle: '与传承人面对面沟通，打造独一无二的传世之作',
-    btn: '进入定制工坊 →',
+    btn: '进入定制工坊',
+    btnIcon: '→',
   },
 ]
 
@@ -188,19 +194,17 @@ const getTilt = (id: string) => {
         @slide-change="(s: any) => onSlideChange(s)"
       >
         <SwiperSlide
-          v-for="slide in slides"
-          :key="slide.image"
+          v-for="(slide, i) in slides"
+          :key="i"
+          class="!h-full"
         >
-          <div class="absolute inset-0" :style="{ transform: `scale(${heroScale})` }">
+          <div class="absolute inset-0 overflow-hidden" :style="{ transform: `scale(${heroScale})` }">
             <div :class="['absolute inset-0 bg-gradient-to-r z-10', slide.overlay]" />
-            <img :src="slide.image" class="w-full h-full object-cover" alt="" />
+            <img :src="slide.image" class="absolute inset-0 w-full h-full object-cover" alt="" />
+            <div class="absolute inset-0 hero-pattern opacity-[0.04] z-10"></div>
             <div class="absolute inset-0 z-20 flex items-center">
               <div class="container-page">
                 <div class="max-w-2xl" :style="{ opacity: heroOpacity }">
-                  <div class="inline-flex items-center gap-3 bg-white/25 backdrop-blur-lg rounded-full px-6 py-3 mb-8 border-2 border-white/30 text-white text-base font-bold shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
-                    <span class="w-3 h-3 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
-                    已收录 <span class="text-2xl mx-1" style="font-family: var(--font-title)">{{ inheritors.length }}</span> 位非遗传承人
-                  </div>
                   <h1 class="text-5xl md:text-7xl font-bold mb-3 leading-tight text-white hero-text-shadow" style="font-family: var(--font-title)">
                     {{ slide.title }}
                   </h1>
@@ -209,11 +213,13 @@ const getTilt = (id: string) => {
                   </h1>
                   <p class="text-xl md:text-2xl text-white/85 mb-12 max-w-xl font-medium hero-text-shadow leading-relaxed">{{ slide.subtitle }}</p>
                   <div class="flex gap-5">
-                    <button class="px-10 py-4.5 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg shadow-[0_4px_24px_rgba(200,16,46,0.5)] hover:shadow-[0_6px_36px_rgba(200,16,46,0.7)] transition-all duration-500 hover:-translate-y-1.5 active:scale-95" @click="goShop">
+                    <button class="px-10 py-4 bg-[var(--color-primary)] text-white rounded-full font-bold text-lg shadow-[0_4px_24px_rgba(200,16,46,0.5)] hover:shadow-[0_6px_36px_rgba(200,16,46,0.7)] transition-all duration-500 hover:-translate-y-1.5 active:scale-95 flex items-center gap-2" @click="goShop">
                       {{ slide.btn }}
+                      <span class="text-xl">{{ slide.btnIcon }}</span>
                     </button>
-                    <button class="px-10 py-4.5 border-2 border-white/60 text-white rounded-full font-bold text-lg hover:bg-white/15 hover:border-white hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-all duration-500 hover:-translate-y-1.5 active:scale-95" @click="goMuseum">
+                    <button class="px-10 py-4 border-2 border-white/60 text-white rounded-full font-bold text-lg hover:bg-white/15 hover:border-white hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-all duration-500 hover:-translate-y-1.5 active:scale-95 flex items-center gap-2" @click="goMuseum">
                       云游博物馆
+                      <span class="text-xl">→</span>
                     </button>
                   </div>
                 </div>
@@ -223,13 +229,24 @@ const getTilt = (id: string) => {
         </SwiperSlide>
       </Swiper>
 
-      <!-- 水墨飞鸟装饰 -->
-      <div class="absolute top-20 right-20 z-10 opacity-30 animate-float-slow pointer-events-none hidden lg:block">
-        <svg width="120" height="80" viewBox="0 0 120 80"><path d="M10 40 Q30 10 60 20 Q80 5 100 15" fill="none" stroke="white" stroke-width="1.5" opacity="0.6"/></svg>
+      <!-- 中式祥云装饰 -->
+      <div class="absolute top-16 right-12 z-10 opacity-20 animate-float-slow pointer-events-none hidden lg:block">
+        <svg width="180" height="120" viewBox="0 0 180 120" fill="none">
+          <path d="M30 80 Q50 40 80 50 Q100 30 120 45 Q140 25 160 40" stroke="#D4AF37" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M20 95 Q45 60 70 68 Q95 50 115 62" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.4"/>
+          <circle cx="80" cy="48" r="2" fill="#D4AF37" opacity="0.5"/>
+          <circle cx="120" cy="42" r="1.5" fill="#D4AF37" opacity="0.4"/>
+        </svg>
       </div>
 
-      <!-- 轮播分页器 -->
-      <div class="swiper-pagination absolute bottom-10 left-1/2 -translate-x-1/2 z-30" />
+      <!-- 轮播指示器与计数器 -->
+      <div class="absolute bottom-10 left-0 right-0 z-30 flex items-center justify-center gap-6">
+        <div class="swiper-pagination-container flex items-center gap-3">
+          <span class="text-white/60 text-sm font-mono tabular-nums">{{ activeSlideIndex + 1 }}</span>
+          <div class="swiper-pagination flex items-center gap-2" />
+          <span class="text-white/60 text-sm font-mono tabular-nums">{{ slides.length }}</span>
+        </div>
+      </div>
 
       <!-- 向下滚动箭头 -->
       <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 animate-float">
@@ -240,19 +257,17 @@ const getTilt = (id: string) => {
     </section>
 
     <!-- ===== 数据统计条 ===== -->
-    <section class="stats-bar relative -mt-1 bg-gradient-to-r from-[var(--color-ink)] via-[#1a1a2e] to-[var(--color-celadon)] text-white py-8">
+    <section class="stats-bar relative -mt-1 bg-gradient-to-r from-[#2d1414] via-[#3d1a1a] to-[#2d1414] text-white py-10 border-b border-[#D4AF37]/20">
+      <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent" />
       <div class="container-page">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div
 v-for="(s, i) in stats" :key="s.label"
             :class="['py-3 transition-all duration-700', statsAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4']"
             :style="{ transitionDelay: i * 0.1 + 's' }"
           >
-            <div class="flex items-center justify-center gap-2 mb-1">
-              <span class="text-2xl">{{ s.icon }}</span>
-              <span class="text-3xl md:text-4xl font-bold text-gradient-gold">{{ s.value.toLocaleString() }}{{ s.suffix }}</span>
-            </div>
-            <div class="text-sm text-gray-400">{{ s.label }}</div>
+            <div class="text-3xl md:text-4xl font-bold text-gradient-gold mb-2" style="font-family: var(--font-title)">{{ s.value.toLocaleString() }}<span class="text-xl">{{ s.suffix }}</span></div>
+            <div class="text-sm text-[#C8A96E]/70 font-medium">{{ s.label }}</div>
           </div>
         </div>
       </div>
@@ -555,17 +570,49 @@ class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duratio
 </template>
 
 <style>
-/* Swiper 分页器定制 */
+/* 中式暗纹 — 万字不断头 + 冰裂纹 */
+.hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 40 L30 40 L30 10 M40 10 L40 30 L70 30 M70 40 L40 40 L40 70 M30 70 L30 40 L10 40' fill='none' stroke='%23D4AF37' stroke-width='0.8' opacity='0.6'/%3E%3Ccircle cx='15' cy='15' r='1.5' fill='%23D4AF37' opacity='0.4'/%3E%3Ccircle cx='65' cy='15' r='1.5' fill='%23D4AF37' opacity='0.4'/%3E%3Ccircle cx='15' cy='65' r='1.5' fill='%23D4AF37' opacity='0.4'/%3E%3Ccircle cx='65' cy='65' r='1.5' fill='%23D4AF37' opacity='0.4'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 80px 80px;
+}
+
+/* Swiper 全屏铺满修正 */
+.hero-section .swiper,
+.hero-section .swiper-wrapper,
+.hero-section .swiper-slide {
+  height: 100% !important;
+}
+
+/* Swiper 分页器定制 — 中式精致风 */
+.swiper-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .swiper-pagination .swiper-pagination-bullet {
-  width: 10px;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.5);
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.45);
   opacity: 1;
-  transition: all 0.4s ease;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin: 0;
+}
+.swiper-pagination .swiper-pagination-bullet:hover {
+  background: rgba(255, 255, 255, 0.8);
 }
 .swiper-pagination .swiper-pagination-bullet-active {
-  background: #fff;
-  width: 32px;
-  border-radius: 5px;
+  background: #D4AF37;
+  width: 28px;
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+}
+.swiper-pagination-container {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 40px;
+  padding: 8px 20px;
 }
 </style>
